@@ -1,0 +1,28 @@
+[package]
+name = "kv-core"
+description = "Shared types, config, paths, logging and IPC schema for Kvant"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+directories.workspace = true
+toml = "0.9.5"
+tokio = { workspace = true, features = ["io-util"] }
+interprocess = { workspace = true, features = ["tokio"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_UI_WindowsAndMessaging",
+]

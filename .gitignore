@@ -1,0 +1,48 @@
+/target
+**/target
+/apps/kv-ui/src-tauri/target
+
+node_modules/
+/apps/kv-ui/dist
+/apps/kv-ui/.vite
+
+# Локальное состояние
+*.local.toml
+.env
+.env.*
+
+# Артефакты сборки
+/dist
+/build
+*.msi
+*.exe
+*.pfx
+*.p12
+!apps/**/src/**/*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Логи и дампы
+*.log
+/logs
+
+# Сгенерированное
+apps/kv-ui/node_modules/
+apps/kv-ui/dist/
+apps/kv-ui/src-tauri/target/
+apps/kv-ui/src-tauri/gen/
+apps/kv-setup/src-tauri/gen/
+
+# Локальное состояние и дубли сторонних утилит
+/Mods/
+/cru-1.5.3.zip
+/cru-1.5.3/restart.exe
+
+# CRU нужен сборщику, тестам и установщику; включаем только используемые файлы.
+!/cru-1.5.3/CRU.exe
+!/cru-1.5.3/reset-all.exe
+!/cru-1.5.3/restart64.exe

@@ -1,0 +1,30 @@
+Kvant is licensed under the GNU General Public License version 3 only.
+The complete license text is supplied in the LICENSE file installed with
+Kvant.
+
+Corresponding source offer
+--------------------------
+
+For at least three years after distribution of this object-code release,
+the distributor will provide the Corresponding Source for the version
+covered by the GNU General Public License to anyone who possesses the
+object code, either on a durable physical medium customarily used for
+software interchange or by access to a network server at no charge, upon
+written request to the distributor. The charge will not exceed the
+reasonable cost of physically performing the source conveyance.
+
+Third-party components
+----------------------
+
+1. drs_settings.json metadata is derived from NVIDIA Profile Inspector
+   Reference.xml and CustomSettingNames.xml, copyright (c) 2016 Orbmu2k,
+   licensed under the MIT License. The complete MIT notice is supplied in
+   NOTICE-NVIDIA-Profile-Inspector.txt.
+
+2. Custom Resolution Utility (CRU) is copyright ToastyX and is distributed
+   under the license supplied in cru/Info.txt.
+
+3. Third-party Rust and JavaScript dependencies retain their respective
+   licenses. Their license texts and source locations are available from
+   the Corresponding Source and the dependency manifests installed with
+   the source release.

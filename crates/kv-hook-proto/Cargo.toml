@@ -1,0 +1,10 @@
+[package]
+name = "kv-hook-proto"
+description = "Общий протокол между kv-hook.dll и агентом Kvant"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]

@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kv-core",
+    "crates/kv-nvapi",
+    "crates/kv-driver",
+    "crates/kv-capture",
+    "crates/kv-agent",
+    "crates/kv-hook-proto",
+    "crates/kv-hook",
+]
+# Окно и установщик собираются отдельно: у них свой цикл сборки и свои
+# ресурсы Tauri.
+exclude = ["apps/kv-ui", "apps/kv-setup"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-only"
+authors = ["KVIDIA contributors"]
+
+[workspace.dependencies]
+kv-core = { path = "crates/kv-core" }
+kv-nvapi = { path = "crates/kv-nvapi" }
+kv-driver = { path = "crates/kv-driver" }
+kv-capture = { path = "crates/kv-capture" }
+
+anyhow = "1.0.104"
+thiserror = "2.0.21"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+tokio = { version = "1.53.3", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "process"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls", "http2", "json", "stream", "charset"] }
+directories = "6.0.0"
+sevenz-rust2 = "0.24.1"
+parking_lot = "0.12.5"
+crossbeam-channel = "0.5.17"
+arc-swap = "1.9.2"
+futures-util = "0.3.34"
+sha2 = "0.11.1"
+bytes = "1.12.1"
+interprocess = { version = "2.4.6", features = ["tokio"] }
+windows-core = "0.100.0"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+# Разворачивание, а не abort: паника в DLL-оверлее не должна обрушивать
+# процесс игры — детур ловит её через catch_unwind.
+panic = "unwind"
+strip = true
+incremental = false

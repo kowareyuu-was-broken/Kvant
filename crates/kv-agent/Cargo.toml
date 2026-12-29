@@ -1,0 +1,64 @@
+[package]
+name = "kv-agent"
+description = "Фоновый демон KVIDIA: трей, IPC, оркестрация"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "kv-agent"
+path = "src/main.rs"
+
+[dependencies]
+kv-core.workspace = true
+kv-capture.workspace = true
+kv-driver.workspace = true
+kv-nvapi.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "process", "signal", "net"] }
+reqwest.workspace = true
+parking_lot.workspace = true
+sha2.workspace = true
+futures-util.workspace = true
+sysinfo = "0.39"
+# Снимки экрана: кадр BGRA кодируется в PNG без внешних программ.
+png = "0.18"
+
+clap = { version = "4.6.7", features = ["derive"] }
+interprocess.workspace = true
+tray-icon = "0.26.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+widestring = "1.2.1"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Registry",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+    "Win32_Devices_Display",
+    "Win32_UI_ColorSystem",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_SystemInformation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
